@@ -11,7 +11,7 @@ set VCVARS="D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary
 set REDIST=D:\Program Files\Microsoft Visual Studio\2022\Community\VC\Redist\MSVC\14.44.35112\x64\Microsoft.VC143.CRT
 set RAR="C:\Program Files\WinRAR\Rar.exe"
 set RELEASE_DIR=%ROOT%\release
-set OUT=%RELEASE_DIR%\Serial_port_debug.exe
+set OUT=%RELEASE_DIR%\SerialPort.exe
 
 echo ============================================
 echo  Serial Port Debug - One-click Build
@@ -35,7 +35,7 @@ if exist "%LITE%" rd /s /q "%LITE%"
 mkdir "%LITE%\platforms" 2>nul
 mkdir "%LITE%\styles" 2>nul
 
-copy /Y "%BUILD_DIR%\Serial_port_debug.exe" "%LITE%\" >nul
+copy /Y "%BUILD_DIR%\SerialPort.exe" "%LITE%\" >nul
 for %%F in (Qt6Core.dll Qt6Gui.dll Qt6Widgets.dll Qt6SerialPort.dll Qt6Network.dll) do copy /Y "%QT_PREFIX%\bin\%%F" "%LITE%\" >nul
 copy /Y "%QT_PREFIX%\plugins\platforms\qwindows.dll" "%LITE%\platforms\" >nul
 copy /Y "%QT_PREFIX%\plugins\styles\qmodernwindowsstyle.dll" "%LITE%\styles\" >nul
@@ -43,7 +43,7 @@ copy /Y "%REDIST%\*.dll" "%LITE%\" >nul
 
 echo [5/5] Package to single exe...
 if not exist "%RELEASE_DIR%" mkdir "%RELEASE_DIR%"
-> "%BUILD_DIR%\sfx.conf" echo Setup=Serial_port_debug.exe
+> "%BUILD_DIR%\sfx.conf" echo Setup=SerialPort.exe
 >> "%BUILD_DIR%\sfx.conf" echo TempMode
 >> "%BUILD_DIR%\sfx.conf" echo Silent=1
 >> "%BUILD_DIR%\sfx.conf" echo Overwrite=1
